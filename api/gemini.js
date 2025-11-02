@@ -27,7 +27,7 @@ export default async function handler(req, res) {
             return res.status(500).json({ error: 'API key not configured' });
         }
 
-        const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
+        const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent';
 
         const response = await fetch(`${apiUrl}?key=${apiKey}`, {
             method: 'POST',
@@ -36,6 +36,7 @@ export default async function handler(req, res) {
             },
             body: JSON.stringify({
                 contents: [{
+                    role: 'user',
                     parts: [{
                         text: prompt
                     }]
